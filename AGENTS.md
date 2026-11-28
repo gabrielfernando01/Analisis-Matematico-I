@@ -5,8 +5,7 @@
 ```
 SECCION_x/
 ├── teoria/       ← .md con teoría + imágenes .webp
-├── ejercicios/   ← .md con ejercicios
-└── update/       ← Versión actualizada (prioridad sobre teoria/ y ejercicios/)
+└── ejercicios/   ← .md con ejercicios + imágenes .webp
 ```
 
 Secciones 1–7 tienen contenido. Secciones 8–11 son marcadores vacíos.
@@ -25,7 +24,7 @@ Secciones 1–7 tienen contenido. Secciones 8–11 son marcadores vacíos.
 
 5. **Tipografía inamovible.** Computer Modern Unicode es la fuente principal. No sustituir por otra serif ni por sans-serif del sistema.
 
-6. **`update/` tiene prioridad.** Si existe `SECCION_x/update/<archivo>`, ese archivo reemplaza al original en `teoria/` o `ejercicios/`. La lógica de carga ya lo implementa en `src/components/section-loader.ts`. Las erratas y correcciones puntuales (ver `docs/ERRATAS.md`) pueden aplicarse directamente sobre el original o mediante `update/`; ambos caminos son válidos. Si se corrige el original, no debe quedar en `update/` una copia anterior que lo tape.
+6. **Edición in situ.** El contenido se edita directamente sobre el `.md` de `teoria/` o `ejercicios/`. No existe carpeta `update/`: una corrección o una nueva versión reemplaza el archivo original. Las erratas puntuales se aplican según `docs/ERRATAS.md`. Las imágenes viven junto al `.md` que las referencia; no se duplican en otras carpetas.
 
 7. **Responsive obligatorio.** El sitio debe funcionar idénticamente en desktop y Android. Ningún cambio de layout puede romper el modo móvil.
 
@@ -45,7 +44,7 @@ Fallos ya corregidos; no reintroducirlos. Aplican a **todo** contenido nuevo, in
 
 12. **Esperar a MathJax antes de tipografiar.** El bundle del CDN se carga con `async`; `window.MathJax` existe desde la config pero `typesetPromise` no. Hay que esperar `MathJax.startup.promise` (helper `typesetMath()` en `src/seccion.ts`). Comprobar solo `window.MathJax?.typesetPromise` deja la página entera en LaTeX crudo.
 
-13. **Solo imágenes WebP, sin respaldo.** Ninguna imagen `.png` en el repo ni en `public/`. Cualquier imagen nueva (o captura que comparta el usuario) se convierte a WebP con `convert entrada.png -resize '1400x>' -quality 85 -define webp:method=6 salida.webp`, se **borra el original** y se actualiza la referencia (`src="..."` o `![...](...)`) en el `.md`. 1400 px cubre retina en móvil full-bleed; no bajar de ahí sin motivo.
+13. **Solo imágenes WebP, sin respaldo ni duplicados.** Ninguna imagen `.png` en el repo ni en `public/`. Cualquier imagen nueva (o captura que comparta el usuario) se convierte a WebP con `convert entrada.png -resize '1400x>' -quality 85 -define webp:method=6 salida.webp`, se **borra el original** y se actualiza la referencia (`src="..."` o `![...](...)`) en el `.md`. La imagen vive junto al `.md` que la referencia (`teoria/` o `ejercicios/`); no se guarda una segunda copia en otra carpeta. 1400 px cubre retina en móvil full-bleed; no bajar de ahí sin motivo.
 
 14. **Imágenes ligeras por defecto.** `addSemanticClasses()` añade `loading="lazy"` y `decoding="async"` a todo `<img>`. No quitar esos atributos.
 

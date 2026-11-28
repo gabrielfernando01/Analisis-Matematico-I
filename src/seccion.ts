@@ -161,29 +161,9 @@ async function loadContent(section: Section, tab: 'teoria' | 'ejercicios'): Prom
   contentBody.innerHTML = '<div class="content-loading">Cargando contenido…</div>';
 
   try {
-    // Try update/ first, then original. El layout plano
-    // (SECCION_x/update/<archivo>) tiene prioridad; también se admite el
-    // layout espejo (SECCION_x/update/teoria|ejercicios/<archivo>).
-    const updateMirror = content.path.replace(/^(SECCION_\d+)\//, '$1/update/');
-    const candidates = [
-      { basePath: `SECCION_${section.id}/update`, filename: content.filename },
-      { basePath: updateMirror, filename: content.filename },
-      { basePath: content.path, filename: content.filename },
-    ];
-
-    let html: string | null = null;
-    for (const candidate of candidates) {
-      try {
-        html = await loadSection(candidate.basePath, candidate.filename);
-        break;
-      } catch {
-        // Prueba el siguiente candidato
-      }
-    }
-
-    if (html === null) {
-      throw new Error(`Contenido no disponible: ${content.filename}`);
-    }
+    // El contenido se edita in situ: cada .md de teoria/ o ejercicios/
+    // es la versión vigente. No hay capa update/ que consultar.
+    const html = await loadSection(content.path, content.filename);
 
     contentBody.innerHTML = html;
 

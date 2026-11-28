@@ -269,8 +269,8 @@ export async function loadSection(basePath: string, filename: string): Promise<s
   const markdown = await response.text();
 
   // Algunos servidores devuelven el index.html como fallback (200) para
-  // archivos inexistentes. Sin esta comprobación, update/ se "cargaría"
-  // con el HTML del sitio y nunca se usaría el archivo original.
+  // archivos inexistentes. Sin esta comprobación, un .md que falta se
+  // "cargaría" con el HTML del sitio.
   if (contentType.includes('text/html') || /^\s*<!doctype html/i.test(markdown)) {
     throw new Error(`Contenido no disponible: ${url}`);
   }

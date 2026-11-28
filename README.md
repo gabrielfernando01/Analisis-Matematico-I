@@ -52,8 +52,7 @@ src/
 ```
 SECCION_x/
 ├── teoria/       ← .md con teoría + imágenes .webp
-├── ejercicios/   ← .md con ejercicios
-└── update/       ← Versión actualizada (prioridad sobre teoria/ y ejercicios/)
+└── ejercicios/   ← .md con ejercicios + imágenes .webp
 ```
 
 | Sección | Título | Estado |
@@ -67,7 +66,7 @@ SECCION_x/
 | 7 | Compacidad | ✅ teoría (sin ejercicios aún) |
 | 8–11 | — | ⬜ pendiente |
 
-Si existe `SECCION_x/update/<archivo>`, ese archivo reemplaza al original en `teoria/` o `ejercicios/`. La prioridad de `update/` está implementada en `src/components/section-loader.ts`.
+Cada `.md` de `teoria/` o `ejercicios/` es la versión vigente: el contenido se edita in situ, sin carpeta `update/`.
 
 ---
 
@@ -78,7 +77,7 @@ Si existe `SECCION_x/update/<archivo>`, ese archivo reemplaza al original en `te
 - **Temas**: Light (papel cálido) y Dark (Tokyo Night), toggle 🌙/☀️ persistente en `localStorage`, respeta `prefers-color-scheme`, sin flash al cargar.
 - **Pipeline de contenido**: el Markdown se carga vía fetch, se protege el LaTeX antes de parsear con marked, se restaura después (escapando `&`, `<`, `>` para que el LaTeX no rompa el HTML) y MathJax tipografía todo cuando el bundle del CDN está listo (`MathJax.startup.promise`).
 - **Imágenes**: todas en WebP (1400 px, calidad 85), sin respaldo PNG, con `loading="lazy"` + `decoding="async"`.
-- **Detección de fallback HTML**: si un servidor devuelve `index.html` con estado 200 para un archivo inexistente (caso típico de `update/`), el loader lo rechaza y usa el archivo original.
+- **Detección de fallback HTML**: si un servidor devuelve `index.html` con estado 200 para un archivo inexistente, el loader lo rechaza y muestra el error de carga en lugar de inyectar el HTML del sitio.
 - **Demostraciones colapsables**: los bloques largos se envuelven en `<details>`; los cortos se muestran directamente.
 - **Barra de progreso** de lectura en la parte superior.
 - **Parallax sutil** en imágenes (factor 0.3, fade-in en viewport).

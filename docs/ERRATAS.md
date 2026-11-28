@@ -21,7 +21,7 @@ No es un historial. Se rellena la tabla con las erratas de una tanda, se aplican
 1. **Localizar el archivo.** Cada fila corresponde a un único `.md`:
    - Teoría: `SECCION_N/teoria/<fichero>.md`
    - Ejercicios: `SECCION_N/ejercicios/<fichero>.md`
-2. **Comprobar `update/`.** Si existe `SECCION_N/update/<misma ruta>`, ese archivo tiene prioridad (regla 6 de `AGENTS.md`). Aplicar allí el cambio. Si se corrige el original, no dejar en `update/` una copia anterior que lo tape.
+2. **Editar in situ.** Aplicar el cambio directamente sobre ese `.md` (regla 6 de `AGENTS.md`). No hay carpeta `update/`.
 3. **Reemplazo exacto.** Buscar el texto de *Original* y sustituirlo por *Cambio*. No reformatear el resto del párrafo ni del bloque.
 4. **Verificar.** Repetir la búsqueda de *Original* en `SECCION_N/` y confirmar que no queda ninguna coincidencia.
 5. **Compilar.** `npm run build` (`tsc && vite build`) debe terminar sin errores antes de publicar (regla 8). La build copia el contenido a `dist/`, que es lo que sirve el sitio.
@@ -34,7 +34,7 @@ La tabla cubre solo erratas puntuales y no contradice las reglas de `AGENTS.md`:
 - **No se simplifican ni reescriben** los entornos `aligned`, `array` o `gathered` (regla 3).
 - **`\empty` no se edita en el `.md`**: se resuelve con el macro de `seccion.html` (regla 11).
 - Si la corrección toca `src/components/section-loader.ts`, el LaTeX reinsertado debe escaparse (`&` → `&amp;`, `<` → `&lt;`, `>` → `&gt;`) (regla 10).
-- **Imágenes**: solo WebP a 1400 px, borrando el original y actualizando la referencia en el `.md` (regla 13).
+- **Imágenes**: solo WebP a 1400 px, borrando el original y actualizando la referencia en el `.md`; la imagen vive junto a ese `.md`, sin copias duplicadas (regla 13).
 - **Idioma e identidad**: los textos del sitio van en español (regla 4) y sin nombre de autor ni etiqueta de audiencia (regla 2).
 
 ## Tabla de trabajo

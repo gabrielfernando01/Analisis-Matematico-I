@@ -866,6 +866,14 @@ Sea $(X,d)$ un espacio métrico. Prueba que para todos $x,y,z \in X$
 
 $$|d(x,z)-d(y,z)| \leq d(x,y)$$
 
+<br>
+
+<p align="center">
+  <img src="desigualdad_triangulo.webp" alt="Interpretación geométrica: la diferencia de las distancias de x e y al punto z no supera la distancia entre x e y" width="700">
+</p>
+
+<br>
+
 **Demostración** <!-- proof: no-collapse -->
 
 Sean $x,y,z \in X$. Recordemos que para $a,b \in \mathbb{R}$:
