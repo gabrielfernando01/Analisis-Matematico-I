@@ -63,9 +63,9 @@ export const sections: Section[] = [
   },
   {
     id: 8,
-    title: 'Sección 8',
-    description: '',
-    teoria: null,
+    title: 'Completitud',
+    description: 'Espacios completos, sucesiones de Cauchy, totalmente acotado, completación',
+    teoria: { path: 'SECCION_8/teoria', filename: 'teoria_completitud.md' },
     ejercicios: null,
   },
   {

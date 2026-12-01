@@ -64,7 +64,8 @@ SECCION_x/
 | 5 | Sucesiones | ✅ teoría + ejercicios |
 | 6 | Topología de espacios métricos | ✅ teoría + ejercicios |
 | 7 | Compacidad | ✅ teoría (sin ejercicios aún) |
-| 8–11 | — | ⬜ pendiente |
+| 8 | Completitud | ✅ teoría (sin ejercicios aún) |
+| 9–11 | — | ⬜ pendiente |
 
 Cada `.md` de `teoria/` o `ejercicios/` es la versión vigente: el contenido se edita in situ, sin carpeta `update/`.
 
