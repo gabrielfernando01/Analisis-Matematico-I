@@ -232,6 +232,30 @@ function isBoundary(el: HTMLElement): boolean {
   return el.tagName === 'HR' || el.tagName === 'H1' || el.tagName === 'H2';
 }
 
+// ── Image Spacing Normalization ──────────────────
+//
+// Los .md traen <br> delante y/o detrás de las figuras de forma irregular.
+// El espaciado vertical debe depender solo de CSS, así que se eliminan los
+// <br> pegados a bloques que contienen una imagen. Funciona con <p align>,
+// con la sintaxis ![alt](archivo), con figuras dentro de listas y con
+// cualquier HTML futuro.
+
+function hasImage(el: Element | null): boolean {
+  return !!el && (el.tagName === 'IMG' || el.querySelector('img') !== null);
+}
+
+/**
+ * Remove `<br>` elements adjacent to image blocks.
+ * Must be called after `container.innerHTML` has been set.
+ */
+export function normalizeImageSpacing(container: HTMLElement): void {
+  container.querySelectorAll('br').forEach((br) => {
+    if (hasImage(br.previousElementSibling) || hasImage(br.nextElementSibling)) {
+      br.remove();
+    }
+  });
+}
+
 /** Remove the HTML comments that carry the given inline marker */
 function removeMarkerComments(root: HTMLElement, marker: string): void {
   const COMMENT_NODE = 8;

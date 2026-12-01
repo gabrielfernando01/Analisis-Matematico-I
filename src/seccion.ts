@@ -1,7 +1,7 @@
 import './styles/main.css';
 import { sections, getSectionById, getAdjacentSections } from './data/sections';
 import type { Section, SectionContent } from './data/sections';
-import { loadSection, extractHeadings, wrapProofs } from './components/section-loader';
+import { loadSection, extractHeadings, wrapProofs, normalizeImageSpacing } from './components/section-loader';
 import { initSidebar } from './components/navigation';
 import { initSidebarChrome } from './components/sidebar';
 import { initParallax } from './components/image-parallax';
@@ -149,9 +149,6 @@ async function loadContent(section: Section, tab: 'teoria' | 'ejercicios'): Prom
   // propia de MathJax (entornos aligned/array con &).
   contentBody.classList.toggle('content-teoria', tab === 'teoria');
 
-  // Expone el número de sección para reglas CSS acotadas (p. ej. §8).
-  contentBody.dataset.section = String(section.id);
-
   if (!content) {
     contentBody.innerHTML = `
       <div class="content-error">
@@ -169,6 +166,10 @@ async function loadContent(section: Section, tab: 'teoria' | 'ejercicios'): Prom
     const html = await loadSection(content.path, content.filename);
 
     contentBody.innerHTML = html;
+
+    // El espacio de las figuras lo decide el CSS: se descartan los <br>
+    // que el .md traiga alrededor de las imágenes.
+    normalizeImageSpacing(contentBody);
 
     // Wrap proof blocks (long ones become collapsible <details>)
     // Must run before MathJax so \blacksquare is still plain text.

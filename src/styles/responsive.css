@@ -184,7 +184,7 @@
 
   /* Images full width */
   #content-body img {
-    margin: var(--sp-xl) calc(-1 * var(--sp-md));
+    margin: var(--sp-lg) calc(-1 * var(--sp-md));
     width: calc(100% + 2 * var(--sp-md));
     max-width: none;
     border-radius: 0;

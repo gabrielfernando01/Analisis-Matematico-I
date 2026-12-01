@@ -48,3 +48,5 @@ Fallos ya corregidos; no reintroducirlos. Aplican a **todo** contenido nuevo, in
 
 14. **Imágenes ligeras por defecto.** `addSemanticClasses()` añade `loading="lazy"` y `decoding="async"` a todo `<img>`. No quitar esos atributos.
 
+15. **El espacio de las figuras lo decide el CSS, no el `.md`.** Ninguna imagen depende de `<br>` para separarse del texto: `normalizeImageSpacing()` en `src/components/section-loader.ts` elimina, tras inyectar el HTML, los `<br>` adyacentes a bloques que contienen una imagen. El margen vertical global es `var(--sp-lg)` (24 px) en `src/styles/math.css`, replicado en el override móvil de `src/styles/responsive.css`. Para cambiar el aire de todas las figuras se ajusta ese margen; **no** se añaden `<br>` ni reglas por sección en los `.md`, y el contenido nuevo queda normalizado automáticamente.
+

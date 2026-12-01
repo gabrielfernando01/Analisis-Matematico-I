@@ -77,7 +77,7 @@ Cada `.md` de `teoria/` o `ejercicios/` es la versión vigente: el contenido se 
 
 - **Temas**: Light (papel cálido) y Dark (Tokyo Night), toggle 🌙/☀️ persistente en `localStorage`, respeta `prefers-color-scheme`, sin flash al cargar.
 - **Pipeline de contenido**: el Markdown se carga vía fetch, se protege el LaTeX antes de parsear con marked, se restaura después (escapando `&`, `<`, `>` para que el LaTeX no rompa el HTML) y MathJax tipografía todo cuando el bundle del CDN está listo (`MathJax.startup.promise`).
-- **Imágenes**: todas en WebP (1400 px, calidad 85), sin respaldo PNG, con `loading="lazy"` + `decoding="async"`.
+- **Imágenes**: todas en WebP (1400 px, calidad 85), sin respaldo PNG, con `loading="lazy"` + `decoding="async"`. El espaciado vertical lo fija el CSS (24 px) y `normalizeImageSpacing()` descarta los `<br>` que rodeen figuras, de modo que el Markdown nuevo no necesita ajustes manuales.
 - **Detección de fallback HTML**: si un servidor devuelve `index.html` con estado 200 para un archivo inexistente, el loader lo rechaza y muestra el error de carga en lugar de inyectar el HTML del sitio.
 - **Demostraciones colapsables**: los bloques largos se envuelven en `<details>`; los cortos se muestran directamente.
 - **Barra de progreso** de lectura en la parte superior.
