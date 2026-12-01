@@ -149,6 +149,9 @@ async function loadContent(section: Section, tab: 'teoria' | 'ejercicios'): Prom
   // propia de MathJax (entornos aligned/array con &).
   contentBody.classList.toggle('content-teoria', tab === 'teoria');
 
+  // Expone el número de sección para reglas CSS acotadas (p. ej. §8).
+  contentBody.dataset.section = String(section.id);
+
   if (!content) {
     contentBody.innerHTML = `
       <div class="content-error">

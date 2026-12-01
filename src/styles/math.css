@@ -89,6 +89,20 @@ mjx-container[jax="CHTML"] mjx-mtable {
   transform: translateY(30px);
 }
 
+/* ─── Sección 8: compactar el bloque de figuras ───
+   Los <br> de esta sección solo separan las dos imágenes del texto.
+   Con el margen global de 3rem el aire entre fórmula, figura y prosa
+   resulta excesivo; se recorta solo aquí. Las longhands de margen
+   conservan los valores horizontales de escritorio y móvil. */
+#content-body[data-section="8"] > br {
+  display: none;
+}
+
+#content-body[data-section="8"] img {
+  margin-top: var(--sp-lg);
+  margin-bottom: var(--sp-lg);
+}
+
 /* ══════════════════════════════════════════
    Observation / Note blocks (inferred from
    markdown "Observación" or "Nota importante")
