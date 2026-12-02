@@ -8,7 +8,7 @@ SECCION_x/
 └── ejercicios/   ← .md con ejercicios + imágenes .webp
 ```
 
-Secciones 1–8 tienen contenido. Secciones 9–11 son marcadores vacíos.
+Secciones 1–9 tienen contenido. Secciones 10–11 son marcadores vacíos.
 
 ---
 

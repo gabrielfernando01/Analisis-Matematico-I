@@ -70,9 +70,9 @@ export const sections: Section[] = [
   },
   {
     id: 9,
-    title: 'Sección 9',
-    description: '',
-    teoria: null,
+    title: 'Continuidad',
+    description: 'Funciones continuas, homeomorfismos, teorema del punto fijo de Banach',
+    teoria: { path: 'SECCION_9/teoria', filename: 'teoria_continuidad.md' },
     ejercicios: null,
   },
   {
