@@ -24,7 +24,7 @@ Secciones 1–9 tienen contenido. Secciones 10–11 son marcadores vacíos.
 
 5. **Tipografía inamovible.** Computer Modern Unicode es la fuente principal. No sustituir por otra serif ni por sans-serif del sistema.
 
-6. **Edición in situ.** El contenido se edita directamente sobre el `.md` de `teoria/` o `ejercicios/`. No existe carpeta `update/`: una corrección o una nueva versión reemplaza el archivo original. Las erratas puntuales se aplican según `docs/ERRATAS.md`. Las imágenes viven junto al `.md` que las referencia; no se duplican en otras carpetas.
+6. **Edición in situ.** `SECCION_N/` es la única fuente del contenido: se edita directamente sobre el `.md` de `teoria/` o `ejercicios/`. No existen carpetas espejo ni versiones paralelas del contenido (nada de `update/`, `secciones_markdown/` ni copias en otras rutas). `dist/` es la salida de `vite build`: está en `.gitignore`, se regenera en cada build y nunca se edita ni se versiona. Los `.html`/`.py` de autoría no son fuente ni se sirven. Las erratas puntuales se aplican según `docs/ERRATAS.md`. Las imágenes viven junto al `.md` que las referencia; no se duplican en otras carpetas.
 
 7. **Responsive obligatorio.** El sitio debe funcionar idénticamente en desktop y Android. Ningún cambio de layout puede romper el modo móvil.
 
