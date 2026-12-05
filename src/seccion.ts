@@ -148,6 +148,8 @@ async function loadContent(section: Section, tab: 'teoria' | 'ejercicios'): Prom
   // La prosa de teoría va justificada; las fórmulas conservan la alineación
   // propia de MathJax (entornos aligned/array con &).
   contentBody.classList.toggle('content-teoria', tab === 'teoria');
+  // Permite ajustes de layout por sección sin afectar al resto del curso.
+  contentBody.dataset.section = String(section.id);
 
   if (!content) {
     contentBody.innerHTML = `

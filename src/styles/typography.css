@@ -58,6 +58,14 @@ p {
   --content-max: 82ch;
 }
 
+/* ─── § 8 teoría — columna extendida (prueba local) ───
+   Aprovecha el espacio libre a la derecha para que los recuadros anchos
+   (p. ej. el 7.4 Teorema) quepan sin recortarse. Si el resultado convence,
+   esta regla puede promoverse al resto del proyecto. */
+#content-body.content-teoria[data-section="8"] {
+  --content-max: 96ch;
+}
+
 /* ─── Prosa justificada (solo teoría) ───
    La alineación del código LaTeX (entornos aligned/array con &) la
    controla MathJax y no se ve afectada por text-align. */

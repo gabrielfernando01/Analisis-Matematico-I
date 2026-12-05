@@ -178,6 +178,22 @@ mjx-container[jax="CHTML"] mjx-mtable {
 
 .proof-content {
   padding: var(--sp-xs) var(--sp-lg) var(--sp-md);
+  /* Sin esto, como grid item su `min-width: auto` lo estira hasta el ancho
+     del contenido más ancho (una fórmula display) y se sale del bloque:
+     el recuadro queda cortado por el viewport. Con 0, el bloque manda y
+     las fórmulas anchas hacen scroll dentro de su propio mjx-container. */
+  min-width: 0;
+}
+
+/* ─── § 8 teoría — bloque desplegable a todo el ancho (prueba local) ─── */
+
+#content-body.content-teoria[data-section="8"] .proof-block {
+  max-width: none;
+}
+
+#content-body.content-teoria[data-section="8"] .proof-content {
+  padding-left: var(--sp-md);
+  padding-right: var(--sp-md);
 }
 
 .proof-inner > * {
