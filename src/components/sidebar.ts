@@ -8,7 +8,7 @@
 const MOBILE_QUERY = '(max-width: 768px)';
 const WIDE_QUERY = '(min-width: 1400px)';
 const MIN_WIDTH = 160;
-const MAX_WIDTH = 380;
+const MAX_WIDTH = 280;
 const LS_WIDTH = 'ami-sidebar-width';
 const LS_COLLAPSED = 'ami-sidebar-collapsed';
 

@@ -452,7 +452,7 @@
   flex: 0 0 auto;
   width: var(--sidebar-w);
   min-width: 160px;
-  max-width: 380px;
+  max-width: 280px;
   height: calc(100vh - var(--header-h) - var(--progress-h));
   border-right: 1px solid var(--border-light);
   transition: width var(--dur-normal) var(--ease-out),
