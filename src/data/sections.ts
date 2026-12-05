@@ -59,7 +59,7 @@ export const sections: Section[] = [
     title: 'Compacidad',
     description: 'Conjuntos compactos, teorema de Heine-Borel',
     teoria: { path: 'SECCION_7/teoria', filename: 'teoria_compacidad.md' },
-    ejercicios: null,
+    ejercicios: { path: 'SECCION_7/ejercicios', filename: 'ejercicios_compacidad.md' },
   },
   {
     id: 8,

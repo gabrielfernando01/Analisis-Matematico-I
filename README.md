@@ -63,7 +63,7 @@ SECCION_x/
 | 4 | Espacios métricos | ✅ teoría + ejercicios |
 | 5 | Sucesiones | ✅ teoría + ejercicios |
 | 6 | Topología de espacios métricos | ✅ teoría + ejercicios |
-| 7 | Compacidad | ✅ teoría (sin ejercicios aún) |
+| 7 | Compacidad | ✅ teoría + ejercicios |
 | 8 | Completitud | ✅ teoría (sin ejercicios aún) |
 | 9–11 | — | ⬜ pendiente |
 
