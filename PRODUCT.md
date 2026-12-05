@@ -55,6 +55,9 @@ Dos temas persistentes con toggle en el header (🌙/☀️), guardados en `loca
 
 - **Serif principal**: Computer Modern Unicode (CDN `dreampulse/computer-modern-web-font`). Inamovible.
 - **Base**: 1.125rem, line-height 1.78 — optimizado para lectura de matemáticas densas.
+- **Columna de lectura**: usa el ancho disponible del panel de contenido (`--content-max: 96ch`). En escritorio llega hasta el borde derecho, sin franjas muertas; en móvil la prosa ajusta a la siguiente línea.
+- **Índice lateral**: ancho máximo 280 px, ajustable con el divisor. El contenido recupera el resto del ancho.
+- **Fórmulas anchas**: si una fórmula display no cabe, aparece scroll horizontal dentro de su propio bloque. Nunca se recorta ni desborda la página.
 - El diseño debe parecerse a un documento LaTeX compilado, no a un blog.
 
 ## Visual Identity
@@ -72,6 +75,7 @@ Dos temas persistentes con toggle en el header (🌙/☀️), guardados en `loca
 ## Constraints
 
 - Renderizar LaTeX: display math, inline math, aligned, matrices, cases, `\mathbb`, `\blacksquare`, `\checkmark`, `\xleftrightarrow`, etc.
+- Layout de lectura: columna al ancho disponible (`--content-max: 96ch`), demostraciones a todo el ancho, scroll horizontal solo para fórmulas display que no quepan, índice lateral ≤ 280 px.
 - Contenido en español. UI en español.
 - Build estático compatible con Vercel free tier.
 - Contenido crece: nuevas secciones y ejercicios se agregan durante el semestre sin reestructurar.

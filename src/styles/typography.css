@@ -52,17 +52,10 @@ p {
 }
 
 /* ─── Ancho de la columna de lectura ───
-   Más cerca del borde derecho; el tope sigue evitando líneas
-   demasiado largas en pantallas grandes. */
+   La prosa y los bloques usan el ancho disponible del panel de contenido:
+   en escritorio llegan hasta el borde derecho en vez de dejar una franja
+   muerta. En móvil el texto ajusta a la siguiente línea. */
 #content-body {
-  --content-max: 82ch;
-}
-
-/* ─── § 8 teoría — columna extendida (prueba local) ───
-   Aprovecha el espacio libre a la derecha para que los recuadros anchos
-   (p. ej. el 7.4 Teorema) quepan sin recortarse. Si el resultado convence,
-   esta regla puede promoverse al resto del proyecto. */
-#content-body.content-teoria[data-section="8"] {
   --content-max: 96ch;
 }
 

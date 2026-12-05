@@ -50,3 +50,17 @@ Fallos ya corregidos; no reintroducirlos. Aplican a **todo** contenido nuevo, in
 
 15. **El espacio de las figuras lo decide el CSS, no el `.md`.** Ninguna imagen depende de `<br>` para separarse del texto: `normalizeImageSpacing()` en `src/components/section-loader.ts` elimina, tras inyectar el HTML, los `<br>` adyacentes a bloques que contienen una imagen. El margen vertical global es `var(--sp-lg)` (24 px) en `src/styles/math.css`, replicado en el override móvil de `src/styles/responsive.css`. Para cambiar el aire de todas las figuras se ajusta ese margen; **no** se añaden `<br>` ni reglas por sección en los `.md`, y el contenido nuevo queda normalizado automáticamente.
 
+---
+
+## Reglas de layout
+
+16. **La columna de lectura usa el ancho disponible.** `#content-body` define `--content-max: 96ch`. No volver a `82ch` ni añadir topes que dejen una franja muerta a la derecha. En móvil la prosa ajusta a la siguiente línea.
+
+17. **Las demostraciones desplegables ocupan todo el ancho.** `.proof-block` no lleva `max-width`; `.proof-content` usa `padding` lateral de `var(--sp-md)` (16 px) y `min-width: 0`. Ese `min-width: 0` es obligatorio: sin él, el grid item se estira al ancho de la fórmula más ancha y el recuadro se corta.
+
+18. **Las fórmulas display anchas hacen scroll horizontal.** Todo `mjx-container[display="true"]` tiene `overflow-x: auto` y scrollbar visible. MathJax fija un `min-width` inline con el ancho natural de la fórmula: hay que neutralizarlo con `min-width: 0 !important`, o la fórmula desborda su párrafo y se recorta. Si no cabe, se recorre dentro de su contenedor; nunca debe recortarse ni desbordar la página. La prosa, en cambio, envuelve.
+
+19. **El índice lateral tiene un máximo de 280 px.** Debe coincidir en `MAX_WIDTH` de `src/components/sidebar.ts`, el `max-width` de `#sidebar-shell` en `src/styles/sections.css` y el `aria-valuemax` de `seccion.html`. No aumentarlo sin comprobar que el contenido conserva ancho suficiente.
+
+20. **Los valores por defecto son globales.** Los ajustes de dimensiones se aplican a todo el contenido, incluido el que se agregue después. `#content-body` expone `data-section` con el id de la sección solo para excepciones puntuales y justificadas; no volver a encerrar las reglas generales en `[data-section="N"]`.
+

@@ -7,7 +7,24 @@ mjx-container[jax="CHTML"][display="true"] {
   overflow-x: auto;
   overflow-y: hidden;
   max-width: 100%;
+  /* MathJax fija un `min-width` inline igual al ancho natural de la fórmula.
+     Sin `!important`, la fórmula desborda su párrafo y se recorta en vez de
+     hacer scroll dentro del contenedor. */
+  min-width: 0 !important;
   padding: var(--sp-xs) 0;
+  /* La fórmula display se desplaza dentro de su contenedor cuando no cabe;
+     nunca se recorta ni desborda la página. */
+  scrollbar-width: thin;
+  scrollbar-color: var(--text-muted) transparent;
+}
+
+mjx-container[jax="CHTML"][display="true"]::-webkit-scrollbar {
+  height: 8px;
+}
+
+mjx-container[jax="CHTML"][display="true"]::-webkit-scrollbar-thumb {
+  background: var(--text-muted);
+  border-radius: 4px;
 }
 
 mjx-container[jax="CHTML"]:not([display="true"]) {
@@ -107,7 +124,9 @@ mjx-container[jax="CHTML"] mjx-mtable {
 
 .proof-block {
   margin: var(--sp-xl) 0;
-  max-width: var(--content-max);
+  /* Ocupa todo el ancho del contenido: las fórmulas anchas no deben quedar
+     recortadas por un tope de lectura. */
+  max-width: none;
   border-left: 2px solid var(--border);
   border-radius: 0 4px 4px 0;
   background: var(--proof-bg);
@@ -177,41 +196,12 @@ mjx-container[jax="CHTML"] mjx-mtable {
 /* ─── Proof content ─── */
 
 .proof-content {
-  padding: var(--sp-xs) var(--sp-lg) var(--sp-md);
+  padding: var(--sp-xs) var(--sp-md) var(--sp-md);
   /* Sin esto, como grid item su `min-width: auto` lo estira hasta el ancho
      del contenido más ancho (una fórmula display) y se sale del bloque:
      el recuadro queda cortado por el viewport. Con 0, el bloque manda y
      las fórmulas anchas hacen scroll dentro de su propio mjx-container. */
   min-width: 0;
-}
-
-/* ─── § 8 teoría — bloque desplegable a todo el ancho (prueba local) ─── */
-
-#content-body.content-teoria[data-section="8"] .proof-block {
-  max-width: none;
-}
-
-#content-body.content-teoria[data-section="8"] .proof-content {
-  padding-left: var(--sp-md);
-  padding-right: var(--sp-md);
-}
-
-/* § 8 teoría — si una fórmula de la demostración no cabe, se desplaza
-   horizontalmente en su propio contenedor en vez de recortarse. */
-#content-body.content-teoria[data-section="8"] .proof-block mjx-container[display="true"] {
-  overflow-x: auto;
-  overflow-y: hidden;
-  scrollbar-width: thin;
-  scrollbar-color: var(--text-muted) transparent;
-}
-
-#content-body.content-teoria[data-section="8"] .proof-block mjx-container[display="true"]::-webkit-scrollbar {
-  height: 8px;
-}
-
-#content-body.content-teoria[data-section="8"] .proof-block mjx-container[display="true"]::-webkit-scrollbar-thumb {
-  background: var(--text-muted);
-  border-radius: 4px;
 }
 
 .proof-inner > * {
