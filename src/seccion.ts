@@ -7,6 +7,7 @@ import { initSidebarChrome } from './components/sidebar';
 import { initParallax } from './components/image-parallax';
 import { initProgress } from './components/progress';
 import { initTheme } from './components/theme';
+import { fitMathToViewport } from './components/math-fit';
 
 // ── State ──────────────────────────────────────
 
@@ -185,6 +186,10 @@ async function loadContent(section: Section, tab: 'teoria' | 'ejercicios'): Prom
     // Typeset math with MathJax (espera a que el bundle del CDN esté listo)
     await typesetMath(contentBody);
 
+    // En móvil, reduce solo las fórmulas inline que no caben en el ancho
+    // disponible (MathJax v3 no las puede partir).
+    fitMathToViewport(contentBody);
+
     // Build sidebar from headings
     const headings = extractHeadings(contentBody);
     initSidebar(headings);
@@ -224,6 +229,23 @@ document.addEventListener('DOMContentLoaded', () => {
   setupTabs(section);
   initSidebarChrome();
   initProgress();
+
+  // Reajustar las fórmulas al cambiar el ancho de la ventana (rotación,
+  // redimensionado) y al desplegar una demostración.
+  let fitTimer: number | undefined;
+  window.addEventListener('resize', () => {
+    window.clearTimeout(fitTimer);
+    fitTimer = window.setTimeout(() => fitMathToViewport(contentBody), 150);
+  });
+  contentBody.addEventListener(
+    'toggle',
+    (event) => {
+      if ((event.target as HTMLElement).classList.contains('proof-block')) {
+        fitMathToViewport(contentBody);
+      }
+    },
+    true
+  );
 
   // Load initial content
   const initialTab = tab === 'ejercicios' && section.ejercicios ? 'ejercicios' :

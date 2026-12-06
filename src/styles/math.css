@@ -31,6 +31,13 @@ mjx-container[jax="CHTML"]:not([display="true"]) {
   /* Inline math — no extra margins */
 }
 
+/* El MathML accesible está oculto, pero su caja no debe aportar ancho
+   desbordado a la página. */
+mjx-assistive-mml {
+  max-width: 100%;
+  overflow: hidden !important;
+}
+
 /* ══════════════════════════════════════════
    Theorem-type Headings
    ══════════════════════════════════════════ */

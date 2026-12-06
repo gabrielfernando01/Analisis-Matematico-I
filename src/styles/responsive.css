@@ -182,6 +182,14 @@
     padding: var(--sp-xs) 0;
   }
 
+  /* En móvil la prosa de teoría deja de justificarse: cuando una fórmula
+     inline pasa a su propia línea, la justificación abre huecos enormes. */
+  #content-body.content-teoria p,
+  #content-body.content-teoria li,
+  #content-body.content-teoria blockquote {
+    text-align: left;
+  }
+
   /* Images full width */
   #content-body img {
     margin: var(--sp-lg) calc(-1 * var(--sp-md));
