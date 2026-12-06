@@ -85,15 +85,16 @@ $$
 \boxed{
 \begin{array}{c}
 \mathbf{7.4 \; Teorema} \\[0.5em]
-(X,d) \; \text{espacio métrico y} \; K \subseteq X \\[0.5em]
-\mathbf{K} \; compacto \; \implies \; \left((x_n)_{n=1}^{\infty} \subseteq K, \; x \in C \; \implies \exists \; (x_{n_k})_{k=1}^{\infty} \subseteq K, \; x \in K \; \text{tal que} \; \lim_{n \to \infty}x_{n_k} = x \right)
+(X,d) \; \text{espacio métrico y} \; K \subseteq X, \; K \; \text{compacto} \\[0.5em]
+\forall \; (x_n)_{n=1}^{\infty} \subseteq K \; \exists \; (x_{n_k})_{k=1}^{\infty} \; \text{y} \; x \in K \; \text{tales que} \\[0.4em]
+    x_{n_k} \xrightarrow{\;\;k \to \infty\;\;} x
 \end{array}
 }
 $$
 
 Por el teorema 7.4 $\exists \; (x_{n_k})_{k=1}^{\infty} \subseteq [-M,M]\;$ tal que
 
-$$\lim_{n \to \infty}x_{x_k}=x$$
+$$\lim_{k \to \infty}x_{n_k}=x$$
 
 y por el
 
