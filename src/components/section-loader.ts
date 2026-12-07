@@ -9,14 +9,59 @@ interface MathExtraction {
   blocks: Map<string, string>;
 }
 
+/**
+ * MathJax v3 (CHTML) no dibuja un salto de línea cuando `\\` está fuera de un
+ * entorno multilínea: lo ignora aunque el MathML accesible sí lo marque. Para
+ * que `\\[0.4em]` funcione sin editar el contenido, envolvemos el bloque en
+ * `gathered` cuando el `\\` está en el nivel superior de la fórmula.
+ *
+ * No se envuelve si el bloque usa `\tag` (prohibido dentro de `gathered`) ni
+ * si tiene un `&` de nivel superior (gathered no es un entorno de alineación).
+ * Los entornos que ya trae el bloque se respetan tal cual.
+ */
+function scanTopLevel(tex: string): { hasBreak: boolean; hasAmp: boolean } {
+  let depth = 0;
+  let hasBreak = false;
+  let hasAmp = false;
+  let i = 0;
+
+  while (i < tex.length) {
+    if (tex.startsWith('\\begin{', i)) {
+      depth += 1;
+      i += '\\begin{'.length;
+      continue;
+    }
+    if (tex.startsWith('\\end{', i)) {
+      depth = Math.max(0, depth - 1);
+      i += '\\end{'.length;
+      continue;
+    }
+    if (tex.startsWith('\\\\', i)) {
+      if (depth === 0) hasBreak = true;
+      i += 2;
+      continue;
+    }
+    if (depth === 0 && tex[i] === '&') hasAmp = true;
+    i += 1;
+  }
+
+  return { hasBreak, hasAmp };
+}
+
+function wrapDisplayMath(match: string, body: string): string {
+  const { hasBreak, hasAmp } = scanTopLevel(body);
+  if (!hasBreak || hasAmp || body.includes('\\tag')) return match;
+  return `$$\n\\begin{gathered}\n${body.trim()}\n\\end{gathered}\n$$`;
+}
+
 function extractMath(text: string): MathExtraction {
   const blocks = new Map<string, string>();
   let counter = 0;
 
   // 1. Display math $$...$$ (multi-line, non-greedy)
-  text = text.replace(/\$\$([\s\S]*?)\$\$/g, (match) => {
+  text = text.replace(/\$\$([\s\S]*?)\$\$/g, (match, body) => {
     const key = `%%MATHD${counter++}%%`;
-    blocks.set(key, match);
+    blocks.set(key, wrapDisplayMath(match, body));
     return key;
   });
 

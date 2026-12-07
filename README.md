@@ -125,4 +125,5 @@ El build copia automáticamente `SECCION_1`–`SECCION_11` a `dist/` mediante el
 
 - `AGENTS.md` — reglas del proyecto.
 - `PRODUCT.md` — propósito, temas, tipografía y constraints de diseño.
-- `docs/ERRATAS.md` — plantilla de erratas.
+
+Los cambios de contenido se localizan con `git diff` (o con la ubicación que indique el usuario). No hay carpeta `docs/` ni registro paralelo de cambios.

@@ -14,7 +14,7 @@ Secciones 1–9 tienen contenido. Secciones 10–11 son marcadores vacíos.
 
 ## Reglas duras
 
-1. **No modificar contenido matemático.** Los archivos `.md` contienen demostraciones, teoremas y ejercicios. Solo leer y renderizar; nunca reescribir, reformatear ni corregir su contenido, salvo las erratas puntuales registradas en `docs/ERRATAS.md` (ver regla 6).
+1. **No reescribir contenido matemático.** Los archivos `.md` contienen demostraciones, teoremas y ejercicios. El agente integra los cambios que haya hecho el usuario, pero no reformula, reordena ni corrige por iniciativa propia. Los cambios se localizan con `git diff` o con la ubicación que indique el usuario; no hace falta releer todo el contenido.
 
 2. **No agregar identidad.** Ningún nombre de profesor, autor ni etiqueta de audiencia en la UI.
 
@@ -24,7 +24,7 @@ Secciones 1–9 tienen contenido. Secciones 10–11 son marcadores vacíos.
 
 5. **Tipografía inamovible.** Computer Modern Unicode es la fuente principal. No sustituir por otra serif ni por sans-serif del sistema.
 
-6. **Edición in situ.** `SECCION_N/` es la única fuente del contenido: se edita directamente sobre el `.md` de `teoria/` o `ejercicios/`. No existen carpetas espejo ni versiones paralelas del contenido (nada de `update/`, `secciones_markdown/` ni copias en otras rutas). `dist/` es la salida de `vite build`: está en `.gitignore`, se regenera en cada build y nunca se edita ni se versiona. Los `.html`/`.py` de autoría no son fuente ni se sirven. Las erratas puntuales se aplican según `docs/ERRATAS.md`. Las imágenes viven junto al `.md` que las referencia; no se duplican en otras carpetas.
+6. **Edición in situ.** `SECCION_N/` es la única fuente del contenido: se edita directamente sobre el `.md` de `teoria/` o `ejercicios/`. No existen carpetas espejo ni versiones paralelas del contenido (nada de `update/`, `secciones_markdown/` ni copias en otras rutas). `dist/` es la salida de `vite build`: está en `.gitignore`, se regenera en cada build y nunca se edita ni se versiona. Los `.html`/`.py` de autoría no son fuente ni se sirven. Las imágenes viven junto al `.md` que las referencia; no se duplican en otras carpetas.
 
 7. **Responsive obligatorio.** El sitio debe funcionar idénticamente en desktop y Android. Ningún cambio de layout puede romper el modo móvil.
 
@@ -67,4 +67,6 @@ Fallos ya corregidos; no reintroducirlos. Aplican a **todo** contenido nuevo, in
 21. **Las fórmulas inline se ajustan al ancho en móvil.** MathJax v3 no parte las fórmulas inline: una expresión más ancha que la pantalla empujaría toda la página a la derecha. `fitMathToViewport()` (`src/components/math-fit.ts`) reduce el `font-size` solo de las fórmulas que no caben, después del tipografiado y al redimensionar o rotar; en escritorio restaura el tamaño original. No sustituir esto por barras de scroll inline ni por `display:inline-block` con `overflow`. Mínimos de escala: `0.55` para una fórmula dentro de prosa y `0.4` cuando el bloque es únicamente la fórmula. Si ni así cabe, se conserva el comportamiento por defecto (por debajo de 360 px puede quedar alguna fórmula extrema). El MathML accesible (`mjx-assistive-mml`) lleva `max-width: 100%` y `overflow: hidden` para que su caja oculta no sume ancho. En móvil la prosa de teoría deja de justificarse: cuando una fórmula pasa a su propia línea, la justificación abre huecos enormes.
 
 22. **El ritmo vertical de fórmulas y separadores es único y global.** Una fórmula display no añade más aire que un párrafo: `margin: var(--sp-md) 0` y `padding: var(--sp-2xs) 0` en `src/styles/math.css`, replicado en el override móvil de `src/styles/responsive.css`. Los separadores `---` usan `margin: var(--sp-xl) 0`; los `h2`, `margin-top: var(--sp-xl)` y `margin-bottom: var(--sp-md)`, definidos en `src/styles/typography.css` y con el `margin-top` móvil igualado en `responsive.css`. Ajustar el aire de todo el contenido se hace en esas hojas, nunca en el `.md` ni con reglas por sección tipo `[data-section="N"]`.
+
+23. **Los `\\` de nivel superior se resuelven en el loader.** MathJax v3 (CHTML) no dibuja un salto de línea cuando `\\` está fuera de un entorno multilínea. `src/components/section-loader.ts` detecta los `\\` de nivel superior en los bloques `$$...$$` y los envuelve en `\begin{gathered}...\end{gathered}` antes de restaurarlos, de modo que el contenido puede seguir escribiendo `\\[0.4em]` sin envolverlo a mano. No se envuelven bloques con `\tag` (prohibido dentro de `gathered`) ni con `&` de nivel superior. Los entornos que ya trae la fórmula (`aligned`, `array`, `gathered`, `cases`) se respetan tal cual; no editarlos en el `.md`.
 
