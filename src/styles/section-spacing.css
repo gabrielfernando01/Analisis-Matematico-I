@@ -1,0 +1,25 @@
+/* ══════════════════════════════════════════
+   Espaciado vertical — §8 (prueba)
+   ══════════════════════════════════════════
+   Reduce el aire de las fórmulas display y de los separadores `---`
+   para que el ritmo vertical sea el de los párrafos. Es una prueba
+   acotada a la sección 8: si el resultado se valida, las reglas pasan
+   a ser globales y esta hoja desaparece. */
+
+/* Las fórmulas display dejan de añadir un hueco extra sobre el margen de
+   párrafo: mismo aire arriba y abajo, sin padding que lo engorde. */
+#content-body[data-section="8"] mjx-container[jax="CHTML"][display="true"] {
+  margin: var(--sp-md) 0 !important;
+  padding: var(--sp-2xs) 0;
+}
+
+/* Separadores `---` y encabezados de subsección: un paso menos de aire,
+   sin llegar a apretar el bloque anterior contra el título. */
+#content-body[data-section="8"] hr {
+  margin: var(--sp-xl) 0;
+}
+
+#content-body[data-section="8"] h2 {
+  margin-top: var(--sp-xl);
+  margin-bottom: var(--sp-md);
+}
