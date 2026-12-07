@@ -12,15 +12,11 @@ El concepto de completitud también está muy ligado al de compacidad pues de he
 
 $(X,d)$ espacio métrico es completo si toda sucesión de Cauchy en $X$ converge a un punto $x \in X$.
 
-Es decir,
+Es decir, 
 
-$$
-\begin{gathered}
-  (x_n)_{n=1}^{\infty} \subseteq X \; \text{cumple que} \\[0.2em]
-  \lim_{n,m \to \infty}d(x_n,x_m) = 0 \\[1em]
-  \implies \; x \in X \; \text{tal que} \\[0.2em]
-  \lim_{n \to \infty}d(x_n,x)=0
-\end{gathered}
+$$\forall \; (x_n)_{n=1}^{\infty} \subseteq X,\;\lim_{n,m \to \infty} d(x_n,x_m) = 0 \\[0.4em]
+\implies
+\exists\, x \in X \; \text{tal que} \; \lim_{n \to \infty} d(x_n,x) = 0.
 $$
 
 <br>
