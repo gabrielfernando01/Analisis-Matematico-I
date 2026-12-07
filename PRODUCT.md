@@ -58,6 +58,7 @@ Dos temas persistentes con toggle en el header (🌙/☀️), guardados en `loca
 - **Columna de lectura**: usa el ancho disponible del panel de contenido (`--content-max: 96ch`). En escritorio llega hasta el borde derecho, sin franjas muertas; en móvil la prosa ajusta a la siguiente línea.
 - **Índice lateral**: ancho máximo 280 px, ajustable con el divisor. El contenido recupera el resto del ancho.
 - **Fórmulas anchas**: en display, scroll horizontal dentro de su propio bloque. En inline y en móvil, `fitMathToViewport()` reduce solo las fórmulas que no caben (mínimos 0.55 dentro de prosa y 0.4 si el bloque es solo la fórmula) en vez de desplazar la página. Nunca se recorta ni desborda la página.
+- **Ritmo vertical uniforme**: las fórmulas display no añaden más aire que un párrafo; los separadores `---` y los encabezados de subsección usan un solo paso de espaciado, no dos. El documento se lee como un LaTeX compilado compacto, sin huecos huérfanos alrededor de las fórmulas ni antes de los títulos. El ajuste vive en el CSS global y aplica a teoría y ejercicios por igual.
 - El diseño debe parecerse a un documento LaTeX compilado, no a un blog.
 
 ## Visual Identity

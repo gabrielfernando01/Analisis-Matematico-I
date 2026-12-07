@@ -170,7 +170,7 @@
 
   /* Headings */
   h1 { font-size: 1.75rem; }
-  h2 { font-size: 1.3rem; margin-top: var(--sp-2xl); }
+  h2 { font-size: 1.3rem; margin-top: var(--sp-xl); }
   h3 { font-size: 1.15rem; }
 
   /* Math overflow — scrollable on mobile */
@@ -179,7 +179,7 @@
     overflow-y: hidden;
     -webkit-overflow-scrolling: touch;
     max-width: 100%;
-    padding: var(--sp-xs) 0;
+    padding: var(--sp-2xs) 0;
   }
 
   /* En móvil la prosa de teoría deja de justificarse: cuando una fórmula

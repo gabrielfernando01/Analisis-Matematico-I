@@ -3,7 +3,11 @@
    ══════════════════════════════════════════ */
 
 mjx-container[jax="CHTML"][display="true"] {
-  margin: var(--sp-xl) 0 !important;
+  /* La fórmula display no añade más aire que un párrafo: su margen coincide
+     con el de `p` y el padding solo cubre el trazo de operadores como \sup.
+     El ritmo vertical del documento queda uniforme y el ajuste vale para
+     todo el contenido, también el que se agregue después. */
+  margin: var(--sp-md) 0 !important;
   overflow-x: auto;
   overflow-y: hidden;
   max-width: 100%;
@@ -11,7 +15,7 @@ mjx-container[jax="CHTML"][display="true"] {
      Sin `!important`, la fórmula desborda su párrafo y se recorta en vez de
      hacer scroll dentro del contenedor. */
   min-width: 0 !important;
-  padding: var(--sp-xs) 0;
+  padding: var(--sp-2xs) 0;
   /* La fórmula display se desplaza dentro de su contenedor cuando no cabe;
      nunca se recorta ni desborda la página. */
   scrollbar-width: thin;

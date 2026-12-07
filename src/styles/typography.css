@@ -24,8 +24,8 @@ h1 {
 
 h2 {
   font-size: 1.6rem;
-  margin-top: var(--sp-3xl);
-  margin-bottom: var(--sp-lg);
+  margin-top: var(--sp-xl);
+  margin-bottom: var(--sp-md);
   padding-bottom: var(--sp-xs);
   border-bottom: 1px solid var(--border-light);
 }
@@ -169,6 +169,6 @@ em { font-style: italic; }
   border: none;
   height: 1px;
   background: var(--border);
-  margin: var(--sp-3xl) 0;
+  margin: var(--sp-xl) 0;
   max-width: var(--content-max);
 }
